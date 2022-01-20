@@ -58,3 +58,20 @@ Fist, we modify `index.html` by
 </body>
 </html>
 ```
+
+and `app.py`by
+
+```
+#!/usr/bin/env python
+from flask import Flask, render_template
+import os
+
+template_dir = os.path.abspath('../html')
+app = Flask(__name__, template_folder=template_dir)
+
+@app.route('/')
+def home():
+   return render_template('index.html')
+if __name__ == '__main__':
+   app.run(host='0.0.0.0', port="9112")
+```
