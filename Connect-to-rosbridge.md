@@ -122,3 +122,4 @@ pi@eru:~/tutorial/scripts$ ./app.py
 
 The connection status will be display on the web as shown below.
 
+![image](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-20%20at%2010.45.14.png?raw=true)
