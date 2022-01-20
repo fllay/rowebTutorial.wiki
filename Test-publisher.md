@@ -202,3 +202,5 @@ Each function will publish `\cmd_vel` according to the button's name. For exampl
         cmdVel.publish(twist);
       }
 ```
+
+We can now run `app.py` to test our code.
