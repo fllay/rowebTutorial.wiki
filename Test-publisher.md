@@ -204,3 +204,5 @@ Each function will publish `\cmd_vel` according to the button's name. For exampl
 ```
 
 We can now run `app.py` to test our code.
+
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-20%20at%2021.00.35.png?raw=true)
