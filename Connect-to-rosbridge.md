@@ -87,3 +87,23 @@ The complete html code is shown below and we can now modify `index.html` using t
 
 </html>
 ```
+
+There are some callback functions for connection status:
+
+```
+                ros.on('connection', function () {
+                    document.getElementById("status").innerHTML = "Connected";
+                });
+
+                ros.on('error', function (error) {
+                    document.getElementById("status").innerHTML = "Error";
+                });
+
+                ros.on('close', function () {
+                    document.getElementById("status").innerHTML = "Closed";
+                });
+```
+
+
+The first one will be called when the connection is successful while the second one will be called when there is a connection error. The last one is called when the connection is terminated.
+
