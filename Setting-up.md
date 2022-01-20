@@ -41,3 +41,5 @@ The directory of this repository is
 └── srv
     └── AddTwoInts.srv
 ```
+
+There are some JavaScripts in `html/static/js` directory. There are also some ROS nodes in scripts directory. They will be used to generate data for testing our web interface.
