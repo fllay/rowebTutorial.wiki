@@ -43,3 +43,18 @@ The directory of this repository is
 ```
 
 There are some JavaScripts in `html/static/js` directory. There are also some ROS nodes in scripts directory. They will be used to generate data for testing our web interface.
+
+
+Fist, we modify `index.html` by 
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+</head>
+ <body>
+<h1>Simple ROS User Interface</h1>
+</body>
+</html>
+```
