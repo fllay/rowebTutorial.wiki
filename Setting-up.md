@@ -49,13 +49,14 @@ Fist, we modify `index.html` by
 
 ```
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
-<head>
-<meta charset="utf-8" />
-</head>
- <body>
-<h1>Simple ROS User Interface</h1>
-</body>
+  <head>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <h1>Simple ROS User Interface</h1>
+  </body>
 </html>
 ```
 
@@ -75,3 +76,19 @@ def home():
 if __name__ == '__main__':
    app.run(host='0.0.0.0', port="9112")
 ```
+
+We can now test to see that the web server is working by run `app.py` 
+
+```
+pi@eru:~/tutorial/scripts$ ./app.py 
+ * Serving Flask app "app" (lazy loading)
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+ * Running on http://0.0.0.0:9112/ (Press CTRL+C to quit)
+```
+
+We can then use Chrome to open the IP address of the robot
+
+
