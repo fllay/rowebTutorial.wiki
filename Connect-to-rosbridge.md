@@ -107,3 +107,18 @@ There are some callback functions for connection status:
 
 The first one will be called when the connection is successful while the second one will be called when there is a connection error. The last one is called when the connection is terminated.
 
+We can now start the server.
+
+```
+pi@eru:~/tutorial/scripts$ ./app.py
+/home/pi/tutorial/html/static
+ * Serving Flask app "app" (lazy loading)
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+ * Running on http://0.0.0.0:9112/ (Press CTRL+C to quit)
+```
+
+The connection status will be display on the web as shown below.
+
