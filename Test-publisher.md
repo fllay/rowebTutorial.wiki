@@ -183,3 +183,22 @@ It can be seen that we just add five buttons with publish function to the code.
     <button onclick="moveright()">RIGHT</button>
     <button onclick="movestop()">STOP</button>
 ```
+Each function will publish `\cmd_vel` according to the button's name. For example, the function for forward movement is the following.
+
+```
+      function moveup() {
+        var twist = new ROSLIB.Message({
+          linear: {
+            x: 0.1,
+            y: 0,
+            z: 0,
+          },
+          angular: {
+            x: 0,
+            y: 0,
+            z: 0,
+          },
+        });
+        cmdVel.publish(twist);
+      }
+```
