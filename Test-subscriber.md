@@ -99,3 +99,4 @@ pi@eru:~/tutorial/scripts$ ./app.py
 
 The result will show in console of the browser.
 
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-20%20at%2014.25.36.png?raw=true)
