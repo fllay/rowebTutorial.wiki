@@ -75,7 +75,22 @@ Now we can put javascript to display laser scan data.
             },
           });
 ```
-Note that we need `divID: "map3d",` to match the name of `div id="map3d" class="col-8"></div>`. We also need to include this javascript file. 
+Note that we need `divID: "map3d",` to match the name of `div id="map3d" class="col-8"></div>`. The laser scan topic is given in the `topic` field of LaserScan instance.
+```
+          var laserScan = new ROS3D.LaserScan({
+            ros: ros,
+            topic: "scan",
+            tfClient: tfClient,
+            rootObject: viewer3d.scene,
+            material: {
+              color: 0x880000,
+              size: 0.1,
+            },
+          });
+```
+It can be seen that we can also change the size and color of the point cloud by using `material` field.
+
+We also need to include this javascript file. 
 
 ```
 <script src="{{ url_for('static', filename='js/ros3d.min.js') }}"></script>
