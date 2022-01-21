@@ -1,1 +1,1 @@
-/tf2_web_republisher
+In order to display any position data on the web, we need to publish `tf` to the roslibjs. There is a ROS package to to republish `tf` to roslibjs called `tf2_web_republisher` [http://wiki.ros.org/tf2_web_republisher](http://wiki.ros.org/tf2_web_republisher). It can be installed by `sudo apt-get install ros-<rosdistro>-tf2_web_republisher`
