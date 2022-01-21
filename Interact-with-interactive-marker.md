@@ -231,3 +231,28 @@ We also need to start `interactive_marker_proxy` so that it can relay the makers
 rosrun interactive_marker_proxy proxy topic_ns:=/simple_marker_tutorial target_frame:=/map
 ```
 
+Then, the web server can be started.
+
+```
+pi@eru:~/tutorial/scripts$ ./app.py
+```
+
+The result of shown below. The maker can be move and we will see the values in the interactive marker sever change accordingly.
+
+
+```
+pi@eru:~/tutorial/scripts$ ./one_dof_marker.py  
+simple_marker is now at 0.0, 0.0, 0.0
+simple_marker is now at 0.0, 0.0, 0.0
+simple_marker is now at -0.00702847616735, 0.0, 0.0
+simple_marker is now at -0.0551800990632, 0.0, 0.0
+simple_marker is now at -0.132366214355, 0.0, 0.0
+simple_marker is now at -0.238786533649, 0.0, 0.0
+simple_marker is now at -0.335824286041, 0.0, 0.0
+simple_marker is now at -0.40391685027, 0.0, 0.0
+simple_marker is now at -0.472146706568, 0.0, 0.0
+simple_marker is now at -0.523600717333, 0.0, 0.0
+simple_marker is now at -0.565347721637, 0.0, 0.0
+```
+
+
