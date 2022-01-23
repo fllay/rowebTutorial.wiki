@@ -23,6 +23,10 @@ def static_dir(path):
    print(path)
    return send_from_directory("static", path)
 
+@app.route('/<path:path>')
+def static_file(path):
+   return app.send_static_file(path)
+
 @app.route('/')
 def home():
    return render_template('index.html')
