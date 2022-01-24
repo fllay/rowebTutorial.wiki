@@ -452,8 +452,8 @@ We need to save code to a python file and run this file.
         #toFile = raw_input(json["code"])
         file1.write(json["code"])
         file1.close()
-        ping = subprocess.Popen(['python %s'%(completeName)],stdout = subprocess.PIPE,stderr = subprocess.PIPE,shell=True)
-        out = ping.communicate()[0]
+        pp = subprocess.Popen(['python %s'%(completeName)],stdout = subprocess.PIPE,stderr = subprocess.PIPE,shell=True, preexec_fn=os.setsid)
+        out = pp.communicate()[0]
         output = str(out)
         print(output)
 ```
@@ -473,8 +473,8 @@ def run_python():
         #toFile = raw_input(json["code"])
         file1.write(json["code"])
         file1.close()
-        ping = subprocess.Popen(['python %s'%(completeName)],stdout = subprocess.PIPE,stderr = subprocess.PIPE,shell=True)
-        out = ping.communicate()[0]
+        pp = subprocess.Popen(['python %s'%(completeName)],stdout = subprocess.PIPE,stderr = subprocess.PIPE,shell=True, preexec_fn=os.setsid)
+        out = pp.communicate()[0]
         output = str(out)
         print(output)
         return make_response(jsonify(status="OK"), 200)
@@ -504,4 +504,6 @@ hi hi
 It is generated from this block.
 
 
+
+There is a small problem with this code. If the code has infinite loop, how can we stop this subprocess? 
 
