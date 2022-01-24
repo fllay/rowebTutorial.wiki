@@ -458,6 +458,30 @@ We need to save code to a python file and run this file.
         print(output)
 ```
 
+The complete code is given by
+```
+@app.route('/run', methods=['GET', 'POST'])
+def run_python():
+    content_type = request.headers.get('Content-Type')
+    if (content_type == 'application/json'):
+        json = request.json
+        print(json["code"])
+        save_path = '/home/pi/tutorial'
+        name_of_file = "test1"
+        completeName = os.path.join(save_path, name_of_file+".py")         
+        file1 = open(completeName, "w")
+        #toFile = raw_input(json["code"])
+        file1.write(json["code"])
+        file1.close()
+        ping = subprocess.Popen(['python %s'%(completeName)],stdout = subprocess.PIPE,stderr = subprocess.PIPE,shell=True)
+        out = ping.communicate()[0]
+        output = str(out)
+        print(output)
+        return make_response(jsonify(status="OK"), 200)
+    else:
+        return 'Content-Type not supported!'
+```
+
 The code will be save to `save_path` variable and the code can be executed by using python `subprocess`. The result of python code is shown below.
 
 ```
