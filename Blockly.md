@@ -1,13 +1,21 @@
-[blocky code](https://github.com/google/blockly)
 ## Basic Blockly
+This example will show how to use Blockly python in html code. Blockly library is in this [link](https://github.com/google/blockly). We start with the server. We add two new endpoints to the server, `/blck` and `/run`.
 ```
-blockly_compressed.js
-blocks_compressed.js
-python_compressed.js
+@app.route('/blck')
+def blck():
+   return render_template('blck.html')
+
+@app.route('/run', methods=['GET', 'POST'])
+def run_python():
+    content_type = request.headers.get('Content-Type')
+    if (content_type == 'application/json'):
+        json = request.json
+        print(json["code"])
+        return make_response(jsonify(status="OK"), 200)
+    else:
+        return 'Content-Type not supported!'
 ```
-
-Test blocky
-
+Complete code is given below.
 ```
 #!/usr/bin/env python
 from flask import Flask, request, render_template, jsonify, make_response
@@ -442,6 +450,27 @@ In this example, we need to create a new html file `blck.html` to server as bloc
   </body>
 </html>
 ```
+
+This `<xml id="toolbox" style="display: none">` section contains all blocky toolbox. Blockly can be inserted into web app by 
+```
+      var blocklyArea = document.getElementById("blocklyArea");
+      var blocklyDiv = document.getElementById("blocklyDiv");
+      var demoWorkspace = Blockly.inject(blocklyDiv, {
+        media: "../../media/",
+        toolbox: document.getElementById("toolbox"),
+        zoom: {
+          controls: true,
+          wheel: true,
+          startScale: 1.0,
+          maxScale: 3,
+          minScale: 0.3,
+          scaleSpeed: 1.2,
+          pinch: true,
+        },
+      });
+```
+
+
 ## Execute python code
 We need to save code to a python file and run this file. 
 
