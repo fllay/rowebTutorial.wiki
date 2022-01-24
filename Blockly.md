@@ -600,6 +600,52 @@ pi       17679  0.0  0.0  12012  3008 pts/0    R+   04:28   0:00 ps -aux
 ```
 
 ##Save Blockly workspace
+The Blockly workspace can be save as XML file by using 
+```
+      async function save() {
+        var xml = Blockly.Xml.workspaceToDom(demoWorkspace);
+        console.log(xml);
+      }
+```
+Once we get xml text, we can save it at server by adding `save` endpoint. 
+
+```
+@app.route('/save', methods=['GET', 'POST'])
+def save_blockly():
+    content_type = request.headers.get('Content-Type')
+    global pp
+    if (content_type == 'application/json'):
+        json = request.json
+        print(json["code"])
+        save_path = '/home/pi/tutorial'
+        name_of_file = "test1"
+        completeName = os.path.join(save_path, name_of_file+".xml")         
+        file1 = open(completeName, "w")
+        file1.write(json["code"])
+        file1.close()
+        return make_response(jsonify(status="OK"), 200)
+    else:
+        return 'Content-Type not supported!'
+```
+
+In `save()` function, we need to modify in the following
+```
+      async function save() {
+        var xml = Blockly.Xml.workspaceToDom(demoWorkspace);
+        console.log(xml);
+        const json = JSON.stringify({ code: (new XMLSerializer()).serializeToString(xml) });
+        console.log(json);
+        //const res = await axios.post("run", json);
+        const res = await axios.post("save", json, {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        console.log(res);
+      }
+```
+
 
 
 
