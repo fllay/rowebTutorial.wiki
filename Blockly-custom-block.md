@@ -510,4 +510,4 @@ we add `<block type="rosinit"></block>` to our new category with our block name.
 
 Let try to see our new block.
 
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2020.45.35.png?raw=true)
