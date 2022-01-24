@@ -624,6 +624,8 @@ Generator stub
 
 Next we need to put a ros sleep in the loop. Again using [blockly developer tools](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html) to generate code for ros sleep.
 
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2022.09.00.png?raw=true)
+
 Block definition
 ```
       Blockly.Blocks["rossleep"] = {
