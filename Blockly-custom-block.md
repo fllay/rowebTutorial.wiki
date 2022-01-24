@@ -656,3 +656,47 @@ Generator stub
       };
 ```
 
+We can now test our code by using this blocks
+
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2022.14.37.png?raw=true)
+
+When we click `Run` and we can observer that the ros node is running by using `rosnode list`
+
+```
+pi@eru:~$ rosnode list
+/agv_interface
+/base_footprint_to_base_link
+/base_footprint_to_imu_link
+/base_link_to_laser
+/blocky_node_6066_1643037485796
+/ekf_localization
+/interactive_marker_proxy
+/laser_filter
+/lino_base_node
+/rosbridge_websocket
+/rosio_1355_1642950715994
+/rosout
+/rosserial_lino
+/rplidar_node
+/tf2_web_republisher
+```
+
+When we click `Stop`, we can then check that the node is stop.
+
+```
+pi@eru:~$ rosnode list
+/agv_interface
+/base_footprint_to_base_link
+/base_footprint_to_imu_link
+/base_link_to_laser
+/ekf_localization
+/interactive_marker_proxy
+/laser_filter
+/lino_base_node
+/rosbridge_websocket
+/rosio_1355_1642950715994
+/rosout
+/rosserial_lino
+/rplidar_node
+/tf2_web_republisher
+```
