@@ -591,7 +591,7 @@ rospy.init_node('blocky_node', anonymous=True)
 
 The code will not run properly yet due to missing ros loop. We will use [blockly developer tools](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html) to generate code for rose loop.
 
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2021.59.40.png?raw=true)
 
 Insert Javascript into our code.
 Block definition
