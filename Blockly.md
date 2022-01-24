@@ -554,10 +554,11 @@ pi       17471  0.0  0.0  12012  3076 pts/0    R+   04:26   0:00 ps -aux
 Now we can click stop and see if this process is killed. It will be take a while to terminate the process. From the debug console we can see the response from server
 
 ```
-while True:
+blck:370 while True:
   print('aaaa')
 
 blck:372 {"code":"while True:\n  print('aaaa')\n"}
+blck:380 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
 blck:392 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
 ```
 Then we can check that the process is killed. 
