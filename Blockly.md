@@ -458,4 +458,26 @@ We need to save code to a python file and run this file.
         print(output)
 ```
 
-The code will be save to `save_path` variable and the code can be executed by using python `subprocess`
+The code will be save to `save_path` variable and the code can be executed by using python `subprocess`. The result of python code is shown below.
+
+```
+192.168.68.10 - - [24/Jan/2022 03:15:59] "GET /favicon.ico HTTP/1.1" 404 -
+for count in range(10):
+  print('hi hi')
+
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+hi hi
+```
+
+It is generated from this block.
+
+
+
