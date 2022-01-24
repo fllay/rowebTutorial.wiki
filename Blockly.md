@@ -1,4 +1,5 @@
 [blocky code](https://github.com/google/blockly)
+## Basic Blockly
 ```
 blockly_compressed.js
 blocks_compressed.js
@@ -441,7 +442,7 @@ In this example, we need to create a new html file `blck.html` to server as bloc
   </body>
 </html>
 ```
-
+## Execute python code
 We need to save code to a python file and run this file. 
 
 ```
@@ -505,7 +506,7 @@ hi hi
 It is generated from this block.
 
 
-
+## Terminate running python code
 There is a small problem with this code. If the code has infinite loop, how can we stop this subprocess? We can add `stop` endpoint to our server
 
 ```
