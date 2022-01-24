@@ -463,6 +463,7 @@ The complete code is given by
 @app.route('/run', methods=['GET', 'POST'])
 def run_python():
     content_type = request.headers.get('Content-Type')
+    global pp
     if (content_type == 'application/json'):
         json = request.json
         print(json["code"])
