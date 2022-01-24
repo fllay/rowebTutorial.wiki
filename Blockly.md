@@ -506,5 +506,68 @@ It is generated from this block.
 
 
 
-There is a small problem with this code. If the code has infinite loop, how can we stop this subprocess? 
+There is a small problem with this code. If the code has infinite loop, how can we stop this subprocess? We can add `stop` endpoint to our server
+
+```
+@app.route('/stop', methods=['GET', 'POST'])
+def stop_python():
+   os.killpg(os.getpgid(pp.pid),  signal.SIGTERM)
+   return make_response(jsonify(status="OK"), 200)
+```
+
+The process will be terminated by using the process id. The javascript function to call this endpoint is 
+```
+      async function stop() {
+        const json = JSON.stringify({});
+        const res = await axios.post("stop", json, {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        console.log(res);
+      }
+```
+
+Now we can test stop function using the following code which is just a infinite loop to print something
+
+
+
+We can now run and stop the program from the web interface. We can observe the results from debug console
+
+```
+while True:
+  print('aaaa')
+
+blck:372 {"code":"while True:\n  print('aaaa')\n"}
+```
+
+We can also see the python code is running using command `ps -aux`. The result is shown below
+
+```
+pi       17406  0.0  0.0   1912   496 ?        Ss   04:25   0:00 /bin/sh -c python /home/pi/tutoria
+pi       17407  100  0.1  13596  6384 ?        R    04:25   0:50 python /home/pi/tutorial/test1.py
+root     17470  0.0  0.0   6508   420 ?        S    04:26   0:00 sleep 2s
+pi       17471  0.0  0.0  12012  3076 pts/0    R+   04:26   0:00 ps -aux
+```
+
+Now we can click stop and see if this process is killed. It will be take a while to terminate the process. From the debug console we can see the response from server
+
+```
+while True:
+  print('aaaa')
+
+blck:372 {"code":"while True:\n  print('aaaa')\n"}
+blck:392 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
+```
+Then we can check that the process is killed. 
+```
+root     17670 24.2  0.0      0     0 ?        S    04:28   0:01 [kworker/u12:3]
+root     17678  0.0  0.0   6508   452 ?        S    04:28   0:00 sleep 2s
+pi       17679  0.0  0.0  12012  3008 pts/0    R+   04:28   0:00 ps -aux
+```
+
+
+
+
 
