@@ -599,7 +599,7 @@ root     17678  0.0  0.0   6508   452 ?        S    04:28   0:00 sleep 2s
 pi       17679  0.0  0.0  12012  3008 pts/0    R+   04:28   0:00 ps -aux
 ```
 
-##Save Blockly workspace
+## Save Blockly workspace
 
 The Blockly workspace can be save as XML file by using 
 ```
@@ -647,7 +647,7 @@ In `save()` function, we need to modify in the following
       }
 ```
 
-##Load blocky from XML file
+## Load blocky from XML file
 
 Load endpoint
 
