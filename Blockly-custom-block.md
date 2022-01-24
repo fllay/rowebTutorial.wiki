@@ -511,3 +511,101 @@ we add `<block type="rosinit"></block>` to our new category with our block name.
 Let try to see our new block.
 
 ![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2020.45.35.png?raw=true)
+
+If we click `Run` now, we will get an empty code since 
+```
+      Blockly.Python["rosinit"] = function (block) {
+        // TODO: Assemble Python into code variable.
+        var code = "...\n";
+        return code;
+      };
+```
+`var code` is empty. We need to fill this part for the python code.
+
+Let us consider what we will put here. First let take a look at ROS node in python code.
+```
+#!/usr/bin/env python
+# license removed for brevity
+import rospy
+from std_msgs.msg import String
+
+def talker():
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+    rospy.init_node('talker', anonymous=True)
+    rate = rospy.Rate(10) # 10hz
+    while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+```
+
+It can be seen that there are few things we can put in such as 
+```
+import rospy
+from std_msgs.msg import String
+```
+and 
+```
+rospy.init_node('talker', anonymous=True)
+```
+
+We can then generate this code to start row node.
+
+```
+from geometry_msgs.msg import Twist
+from std_msgs.msg import String
+import rospy
+import time
+rospy.init_node('blocky_node', anonymous=True)
+```
+
+Let put this into our code generator stub
+
+```
+      Blockly.Python["rosinit"] = function (block) {
+        // TODO: Assemble Python into code variable.
+        var code =
+          "from geometry_msgs.msg import Twist\nfrom std_msgs.msg import String\nimport rospy\nimport time\n";
+        code = code + "rospy.init_node('blocky_node', anonymous=True)\n";
+        return code;
+      };
+```
+
+Now can can if the code is generate properly by inspect console output
+
+```
+favicon.ico:1 GET http://192.168.68.108:9112/favicon.ico 404 (NOT FOUND)
+blck:375 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
+import rospy
+import time
+rospy.init_node('blocky_node', anonymous=True)
+
+blck:377 {"code":"from geometry_msgs.msg import Twist\nfrom std_msgs.msg import String\nimport rospy\nimport time\nrospy.init_node('blocky_node', anonymous=True)\n"}
+blck:385 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
+isAxiosError.js:10 POST http://192.168.68.108:9112/stop 500 (INTERNAL SERVER ERROR)
+(anonymous) @ isAxiosError.js:10
+e.exports @ isAxiosError.js:10
+e.exports @ isAxiosError.js:10
+f.request @ isAxiosError.js:10
+r.forEach.f.<computed> @ isAxiosError.js:10
+(anonymous) @ isAxiosError.js:10
+stop @ blck:390
+onclick @ blck:40
+isAxiosError.js:10 Uncaught (in promise) Error: Request failed with status code 500
+    at e.exports (isAxiosError.js:10:52)
+    at e.exports (isAxiosError.js:10:52)
+    at XMLHttpRequest.E (isAxiosError.js:10:52)
+e.exports @ isAxiosError.js:10
+e.exports @ isAxiosError.js:10
+E @ isAxiosError.js:10
+await in E (async)
+onclick @ blck:40
+```
