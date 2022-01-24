@@ -536,10 +536,11 @@ Now we can test stop function using the following code which is just a infinite 
 We can now run and stop the program from the web interface. We can observe the results from debug console
 
 ```
-while True:
+blck:370 while True:
   print('aaaa')
 
 blck:372 {"code":"while True:\n  print('aaaa')\n"}
+blck:380 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
 ```
 
 We can also see the python code is running using command `ps -aux`. The result is shown below
