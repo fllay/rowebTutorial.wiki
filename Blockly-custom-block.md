@@ -11,7 +11,7 @@ We can now copy _Block Definition_ in JavaScript
 
 
 ```
-Blockly.Blocks['block_type'] = {
+Blockly.Blocks['rosinit'] = {
   init: function() {
     this.appendDummyInput()
         .appendField("ROS node start");
@@ -26,7 +26,7 @@ Blockly.Blocks['block_type'] = {
 
 and _Generator stub_ 
 ```
-Blockly.Python['block_type'] = function(block) {
+Blockly.Python['rosinit'] = function(block) {
   // TODO: Assemble Python into code variable.
   var code = '...\n';
   return code;
@@ -34,5 +34,21 @@ Blockly.Python['block_type'] = function(block) {
 ```
 
 for using the custom block in our code.
+
+We can now insert new category to blocky toolbox by edit toolbox xml definition.
+
+```
+      <category name="ROS" colour="%{BKY_TEXTS_HUE}">
+
+      </category>
+```
+
+and then, we add block definition and code generator stub to our javascript. Our new block can be added to Blockly toolbox by 
+
+```
+      <category name="ROS" colour="%{BKY_TEXTS_HUE}">
+
+      </category>
+```
 
 
