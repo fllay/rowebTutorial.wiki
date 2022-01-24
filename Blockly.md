@@ -532,7 +532,7 @@ The process will be terminated by using the process id. The javascript function 
 
 Now we can test stop function using the following code which is just a infinite loop to print something
 
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2011.24.13.png?raw=true)
 
 We can now run and stop the program from the web interface. We can observe the results from debug console
 
