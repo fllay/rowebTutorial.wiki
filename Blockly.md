@@ -505,7 +505,7 @@ hi hi
 
 It is generated from this block.
 
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2010.37.41.png?raw=true)
 ## Terminate running python code
 There is a small problem with this code. If the code has infinite loop, how can we stop this subprocess? We can add `stop` endpoint to our server
 
