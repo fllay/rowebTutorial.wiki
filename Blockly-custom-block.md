@@ -507,3 +507,7 @@ we add `<block type="rosinit"></block>` to our new category with our block name.
   </body>
 </html>
 ```
+
+Let try to see our new block.
+
+
