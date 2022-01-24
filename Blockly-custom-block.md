@@ -6,8 +6,8 @@ To create custom  blocks in Blocly, we need block definition and code generator.
 Let make sure that we set Block definition to Javascript and Generator stub to Python. Then, we can start the first block.
 
 
-![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2020.15.46.png?raw=true)
-We can now copy _Block Definition_ in JavaScript
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-24%20at%2020.37.18.png?raw=true)
+We can now copy _Block Definition_ in JavaScript. Please note that we name this block as `rosinit `
 
 
 ```
