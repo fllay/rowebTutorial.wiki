@@ -53,7 +53,7 @@ if __name__ == '__main__':
 ```
 
 
-index.html
+In this example, we need to create a new html file `blck.html` to server as blockly web app.
 
 ```
 <!DOCTYPE html>
