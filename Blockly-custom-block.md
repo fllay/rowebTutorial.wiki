@@ -581,31 +581,76 @@ Let put this into our code generator stub
 Now can can if the code is generate properly by inspect console output
 
 ```
-favicon.ico:1 GET http://192.168.68.108:9112/favicon.ico 404 (NOT FOUND)
-blck:375 from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist
 from std_msgs.msg import String
 import rospy
 import time
 rospy.init_node('blocky_node', anonymous=True)
-
-blck:377 {"code":"from geometry_msgs.msg import Twist\nfrom std_msgs.msg import String\nimport rospy\nimport time\nrospy.init_node('blocky_node', anonymous=True)\n"}
-blck:385 {data: {…}, status: 200, statusText: 'OK', headers: {…}, config: {…}, …}
-isAxiosError.js:10 POST http://192.168.68.108:9112/stop 500 (INTERNAL SERVER ERROR)
-(anonymous) @ isAxiosError.js:10
-e.exports @ isAxiosError.js:10
-e.exports @ isAxiosError.js:10
-f.request @ isAxiosError.js:10
-r.forEach.f.<computed> @ isAxiosError.js:10
-(anonymous) @ isAxiosError.js:10
-stop @ blck:390
-onclick @ blck:40
-isAxiosError.js:10 Uncaught (in promise) Error: Request failed with status code 500
-    at e.exports (isAxiosError.js:10:52)
-    at e.exports (isAxiosError.js:10:52)
-    at XMLHttpRequest.E (isAxiosError.js:10:52)
-e.exports @ isAxiosError.js:10
-e.exports @ isAxiosError.js:10
-E @ isAxiosError.js:10
-await in E (async)
-onclick @ blck:40
 ```
+
+
+The code will not run properly yet due to missing ros loop. We will use [blockly developer tools](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html) to generate code for rose loop.
+
+
+
+Insert Javascript into our code.
+Block definition
+```
+Blockly.Blocks['rosloop'] = {
+  init: function() {
+    this.appendDummyInput()
+        .appendField("ROS LOOP");
+    this.appendStatementInput("input")
+        .setCheck(null);
+    this.setPreviousStatement(true, null);
+    this.setNextStatement(true, null);
+    this.setColour(230);
+ this.setTooltip("");
+ this.setHelpUrl("");
+  }
+};
+```
+Generator stub
+```
+      Blockly.Python["rosloop"] = function (block) {
+        var statements_input = Blockly.Python.statementToCode(block, "input");
+        // TODO: Assemble Python into code variable.
+        var code = "while not rospy.is_shutdown():\n";
+        code = code + statements_input;
+        return code;
+      }; 
+```
+
+
+Next we need to put a ros sleep in the loop. Again using [blockly developer tools](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html) to generate code for ros sleep.
+
+Block definition
+```
+      Blockly.Blocks["rossleep"] = {
+        init: function () {
+          this.appendDummyInput().appendField("ROS sleep");
+          this.appendValueInput("time").setCheck(null);
+          this.appendDummyInput().appendField("sec");
+          this.setInputsInline(true);
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour(230);
+          this.setTooltip("");
+          this.setHelpUrl("");
+        },
+      };
+```
+Generator stub
+```
+      Blockly.Python["rossleep"] = function (block) {
+        var value_time = Blockly.Python.valueToCode(
+          block,
+          "time",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        // TODO: Assemble Python into code variable.
+        var code = "rospy.sleep(" + value_time + ")\n";
+        return code;
+      };
+```
+
