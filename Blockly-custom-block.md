@@ -44,6 +44,7 @@ We can now insert new category to blocky toolbox by edit toolbox xml definition.
 ```
 
 and then, we add block definition and code generator stub to our javascript. Our new block can be added to Blockly toolbox by 
+```
       <category name="ROS" colour="%{BKY_TEXTS_HUE}">
         <block type="rosinit"></block>
       </category>
