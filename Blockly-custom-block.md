@@ -700,3 +700,155 @@ pi@eru:~$ rosnode list
 /rplidar_node
 /tf2_web_republisher
 ```
+
+We now investigate how to create publisher Block. First, let us consider python code for ros publisher.
+
+```
+#!/usr/bin/env python
+# license removed for brevity
+import rospy
+from std_msgs.msg import String
+
+def talker():
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+    rospy.init_node('talker', anonymous=True)
+    rate = rospy.Rate(10) # 10hz
+    while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+```
+
+It can be seen that we need two lines of code.
+```
+pub = rospy.Publisher('chatter', String, queue_size=10)
+```
+```
+pub.publish(hello_str)
+```
+
+Let start with publisher initialization.
+
+Block definition
+```
+Blockly.Blocks['publisher_init'] = {
+  init: function() {
+    this.appendDummyInput()
+        .appendField("ROS Publisher Topic name:");
+    this.appendValueInput("data")
+        .setCheck(null);
+    this.setInputsInline(true);
+    this.setOutput(true, null);
+    this.setColour(230);
+ this.setTooltip("");
+ this.setHelpUrl("");
+  }
+};
+```
+Generator stub
+```
+      Blockly.Python["publisher_init"] = function (block) {
+        var value_data = Blockly.Python.valueToCode(
+          block,
+          "data",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        // TODO: Assemble Python into code variable.
+        var code = "rospy.Publisher("+ value_data +", String, queue_size=10)\n";
+        // TODO: Change ORDER_NONE to the correct strength.
+        return [code, Blockly.Python.ORDER_NONE];
+      };
+```
+
+Next a Block for publishing the topic.
+
+Block definition
+```
+Blockly.Blocks['publish'] = {
+  init: function() {
+    this.appendDummyInput()
+        .appendField("ROS Publish: publisher");
+    this.appendValueInput("pub")
+        .setCheck(null);
+    this.appendDummyInput()
+        .appendField("data");
+    this.appendValueInput("data")
+        .setCheck(null);
+    this.setInputsInline(true);
+    this.setPreviousStatement(true, null);
+    this.setNextStatement(true, null);
+    this.setColour(230);
+ this.setTooltip("");
+ this.setHelpUrl("");
+  }
+};
+```
+Generator stub
+```
+      Blockly.Python["publish"] = function (block) {
+        var value_pub = Blockly.Python.valueToCode(
+          block,
+          "pub",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        var value_data = Blockly.Python.valueToCode(
+          block,
+          "data",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        // TODO: Assemble Python into code variable.
+        var code = value_pub + ".publish(" + value_data + ")\n";
+        return code;
+      };
+```
+
+
+We then create this code to test
+
+
+
+We can observe `chatter` topic
+
+```
+pi@eru:~$ rostopic list
+/base_scan
+/chatter
+/client_count
+/cmd_vel
+/connected_clients
+/diagnostics
+/eru/visualization_marker
+/imu/data
+/imu/mag
+/initialpose
+```
+
+and we can check the published value.
+
+```
+pi@eru:~$ rostopic echo /chatter
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+data: "HiHi"
+---
+
+```
