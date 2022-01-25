@@ -889,7 +889,7 @@ rospy.Subscriber("chatter", String, callback)
 and callback function
 
 First we need ros subscribers initialization block
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2010.48.10.png?raw=true)
 
 Block definition
 ```
@@ -931,10 +931,9 @@ Generator stub
 
 We will need a helper to extract . notation from variable. We can build the following block
 
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2011.28.19.png?raw=true)
 
-
-```
-
+Block definition
 ```
       Blockly.Blocks["dot_extractor"] = {
         init: function () {
@@ -953,6 +952,8 @@ We will need a helper to extract . notation from variable. We can build the foll
         },
       };
 ```
+Generator stub
+```
       Blockly.Python["dot_extractor"] = function (block) {
         var value_name = Blockly.Python.valueToCode(
           block,
@@ -968,11 +969,9 @@ We will need a helper to extract . notation from variable. We can build the foll
 ```
 
 To test the following code.
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2011.29.08.png?raw=true)
 
-
-
-
-and run `pub.py` in `scripts` directory
+and run `pub.py` in `scripts` directory to publish 'chatter' topic every 1 second.
 
 ```
 pi@eru:~/tutorial/scripts$ ./pub.py 
