@@ -735,7 +735,7 @@ pub.publish(hello_str)
 ```
 
 Let start with publisher initialization.
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2009.08.21.png?raw=true)
 Block definition
 ```
 Blockly.Blocks['publisher_init'] = {
@@ -768,7 +768,7 @@ Generator stub
 ```
 
 Next a Block for publishing the topic.
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2009.41.06.png?raw=true)
 Block definition
 ```
 Blockly.Blocks['publish'] = {
@@ -812,7 +812,7 @@ Generator stub
 
 We then create this code to test
 
-
+![](https://github.com/fllay/rowebTutorial/blob/main/images/Screen%20Shot%202565-01-25%20at%2009.48.59.png?raw=true)
 
 We can observe `chatter` topic
 
