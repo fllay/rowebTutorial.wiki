@@ -1,12 +1,11 @@
 # Content
-* ROSlibjs
+
  * [Setting up][settingup]
  * [ROS Bridge connection][rosbridgeConnection]
  * [Test publisher][tespPublisher]
  * [Test subscriber][testSubsciber]
  * [Display interactive marker][interactiveMarker]
  * [Display laser scan][displayLaserScan]
-*Blockly
  * [Blockly basic][blockly]
  * [Blockly custom blocks][blocklyCustomBlock]
 
