@@ -887,3 +887,129 @@ We need only one line
 rospy.Subscriber("chatter", String, callback)
 ```
 and callback function
+
+First we need ros subscribers initialization block
+
+
+Block definition
+```
+      Blockly.Blocks["subscriber_init"] = {
+        init: function () {
+          this.appendDummyInput().appendField("ROS Subscriber: topic");
+          this.appendValueInput("topic").setCheck(null);
+          this.appendDummyInput()
+            .appendField("callback name")
+            .appendField(new Blockly.FieldTextInput("callback"), "callback");
+          this.setInputsInline(true);
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour(230);
+          this.setTooltip("");
+          this.setHelpUrl("");
+        },
+      };
+```
+Generator stub
+```
+      Blockly.Python["subscriber_init"] = function (block) {
+        var value_topic = Blockly.Python.valueToCode(
+          block,
+          "topic",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        var text_callback = block.getFieldValue("callback");
+        // TODO: Assemble Python into code variable.
+        var code =
+          "rospy.Subscriber(" +
+          value_topic +
+          ", String, " +
+          text_callback +
+          ")\n";
+        return code;
+      };
+```
+
+We will need a helper to extract . notation from variable. We can build the following block
+
+
+
+```
+
+```
+      Blockly.Blocks["dot_extractor"] = {
+        init: function () {
+          this.appendDummyInput().appendField("var name");
+          this.appendValueInput("NAME").setCheck(null);
+          this.appendDummyInput().appendField(".");
+          this.appendDummyInput().appendField(
+            new Blockly.FieldTextInput("default"),
+            "NAME"
+          );
+          this.setInputsInline(true);
+          this.setOutput(true, null);
+          this.setColour(230);
+          this.setTooltip("");
+          this.setHelpUrl("");
+        },
+      };
+```
+      Blockly.Python["dot_extractor"] = function (block) {
+        var value_name = Blockly.Python.valueToCode(
+          block,
+          "NAME",
+          Blockly.Python.ORDER_ATOMIC
+        );
+        var text_name = block.getFieldValue("NAME");
+        // TODO: Assemble Python into code variable.
+        var code = value_name + "." + text_name;
+        // TODO: Change ORDER_NONE to the correct strength.
+        return [code, Blockly.Python.ORDER_NONE];
+      };
+```
+
+To test the following code.
+
+
+
+
+and run `pub.py` in `scripts` directory
+
+```
+pi@eru:~/tutorial/scripts$ ./pub.py 
+[INFO] [1643085382.739275]: hello world 1643085382.72
+[INFO] [1643085383.724436]: hello world 1643085383.72
+[INFO] [1643085384.723377]: hello world 1643085384.72
+[INFO] [1643085385.724439]: hello world 1643085385.72
+[INFO] [1643085386.724592]: hello world 1643085386.72
+[INFO] [1643085387.723837]: hello world 1643085387.72
+[INFO] [1643085388.724599]: hello world 1643085388.72
+[INFO] [1643085389.724326]: hello world 1643085389.72
+[INFO] [1643085390.724257]: hello world 1643085390.72
+```
+
+
+The results will be seen after we stop the program.
+
+```
+data = None
+
+# Describe this function...
+def callback(data):
+  print(data.data)
+
+
+from geometry_msgs.msg import Twist
+from std_msgs.msg import String
+import rospy
+import time
+rospy.init_node('blocky_node', anonymous=True)
+rospy.Subscriber('chatter', String, callback)
+while not rospy.is_shutdown():
+  rospy.sleep(1)
+
+192.168.68.10 - - [25/Jan/2022 04:37:54] "POST /stop HTTP/1.1" 200 -
+hello world 1643085472.38
+hello world 1643085473.38
+
+192.168.68.10 - - [25/Jan/2022 04:37:54] "POST /run HTTP/1.1" 200 -
+```
