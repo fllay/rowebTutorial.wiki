@@ -1,14 +1,14 @@
 # Content
 * ROSlibjs
-** [Setting up][settingup]
-** [ROS Bridge connection][rosbridgeConnection]
-** [Test publisher][tespPublisher]
-** [Test subscriber][testSubsciber]
-** [Display interactive marker][interactiveMarker]
-** [Display laser scan][displayLaserScan]
+ * [Setting up][settingup]
+ * [ROS Bridge connection][rosbridgeConnection]
+ * [Test publisher][tespPublisher]
+ * [Test subscriber][testSubsciber]
+ * [Display interactive marker][interactiveMarker]
+ * [Display laser scan][displayLaserScan]
 *Blockly
-** [Blockly basic][blockly]
-** [Blockly custom blocks][blocklyCustomBlock]
+ * [Blockly basic][blockly]
+ * [Blockly custom blocks][blocklyCustomBlock]
 
 [settingup]: https://github.com/fllay/rowebTutorial/wiki/Setting-up
 [rosbridgeConnection]: https://github.com/fllay/rowebTutorial/wiki/Connect-to-rosbridge
