@@ -4,8 +4,8 @@
  > * [ROS Bridge connection][rosbridgeConnection]
  > * [Test publisher][tespPublisher]
  > * [Test subscriber][testSubsciber]
- > * [Display interactive marker][interactiveMarker]
  > * [Display laser scan][displayLaserScan]
+ > * [Display interactive marker][interactiveMarker]
  * Blockly
  > * [Blockly basic][blockly]
  > * [Blockly custom blocks][blocklyCustomBlock]
